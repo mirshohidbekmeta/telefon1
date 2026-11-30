@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Xiaomi Official Store Clone — Smartphones, Redmi & Accessories" />
+  <title>Xiaomi Store | Rasmiy Onlayn Do'kon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="Xiaomi Home">
+        <span class="mi-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="10" fill="#FF6900" />
+            <path d="M9 24V13.5C9 12.67 9.67 12 10.5 12H17.5C19.43 12 21 13.57 21 15.5V24H18V15.8C18 15.08 17.42 14.5 16.7 14.5H12V24H9ZM13.5 17H16.5V24H13.5V17ZM23.5 12H26.5V24H23.5V12Z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand-text">Xiaomi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#smartphones" class="nav-link" data-i18n="nav_smartphones" data-filter-nav="xiaomi">Smartfonlar</a>
+        <a href="#redmi" class="nav-link" data-i18n="nav_redmi" data-filter-nav="redmi">Redmi</a>
+        <a href="#products" class="nav-link" data-i18n="nav_products" data-filter-nav="all">Mahsulotlar</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Selector -->
+        <div class="lang-selector-wrap">
+          <label for="languageSelect" class="sr-only" data-i18n="lang_label">Til</label>
+          <select id="languageSelect" class="lang-select" aria-label="Language Selector">
+            <option value="uz">O‘zbekcha</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle Dark/Light Theme" title="Tema">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+
+        <!-- Registration Button -->
+        <button type="button" id="openRegisterBtn" class="btn btn-outline-sm" data-i18n="nav_register">
+          Ro‘yxatdan o‘tish
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Carousel Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="carousel" id="heroCarousel">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <article class="carousel-slide active">
+              <div class="slide-content">
+                <span class="slide-badge" data-i18n="hero_badge_1">Yangi Flagman Seriya</span>
+                <h1 class="slide-title" data-i18n="hero_title_1">Xiaomi Smartfon Pro — Cheksiz Imkoniyatlar</h1>
+                <p class="slide-desc" data-i18n="hero_desc_1">
+                  Zamonaviy dizayn, yuqori aniqlikdagi kamera tizimi va premium korpus uyg‘unligi.
+                </p>
+                <div class="slide-cta">
+                  <a href="#products" class="btn btn-primary" data-i18n="hero_btn_shop">Katalogni ko‘rish</a>
+                  <button type="button" class="btn btn-secondary hero-order-btn" data-product-id="1" data-i18n="btn_order">
+                    Buyurtma berish
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image-wrap">
+                <img src="assets/xiomi1.png" alt="Xiaomi Smartfon Pro" class="slide-image" />
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carousel-slide">
+              <div class="slide-content">
+                <span class="slide-badge" data-i18n="hero_badge_2">Redmi Yangi Avlod</span>
+                <h2 class="slide-title" data-i18n="hero_title_2">Redmi Smartfon — Har Kungi Qulaylik va Tezlik</h2>
+                <p class="slide-desc" data-i18n="hero_desc_2">
+                  Keng ekran, nafis ko‘rinish va kundalik vazifalar uchun optimal narx.
+                </p>
+                <div class="slide-cta">
+                  <a href="#products" class="btn btn-primary" data-i18n="hero_btn_shop">Katalogni ko‘rish</a>
+                  <button type="button" class="btn btn-secondary hero-order-btn" data-product-id="6" data-i18n="btn_order">
+                    Buyurtma berish
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image-wrap">
+                <img src="assets/xiomi18.png" alt="Redmi Smartfon" class="slide-image" />
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carousel-slide">
+              <div class="slide-content">
+                <span class="slide-badge" data-i18n="hero_badge_3">Eksklyuziv Dizayn</span>
+                <h2 class="slide-title" data-i18n="hero_title_3">Xiaomi Smartfon Ultra — Nafislik va Quvvat</h2>
+                <p class="slide-desc" data-i18n="hero_desc_3">
+                  Old va orqa ko‘rinishda mukammal muvozanat, qulay ergonomik shakl.
+                </p>
+                <div class="slide-cta">
+                  <a href="#products" class="btn btn-primary" data-i18n="hero_btn_shop">Katalogni ko‘rish</a>
+                  <button type="button" class="btn btn-secondary hero-order-btn" data-product-id="3" data-i18n="btn_order">
+                    Buyurtma berish
+                  </button>
+                </div>
+              </div>
+              <div class="slide-image-wrap">
+                <img src="assets/xiomi3.png" alt="Xiaomi Smartfon Ultra" class="slide-image" />
+              </div>
+            </article>
+          </div>
+
+          <!-- Carousel Controls -->
+          <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="Previous slide">&#10094;</button>
+          <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="Next slide">&#10095;</button>
+          <div class="carousel-dots" id="carouselDots">
+            <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anchor Helpers for Navbar Links -->
+    <div id="smartphones"></div>
+    <div id="redmi"></div>
+
+    <!-- Product Catalog Section -->
+    <section id="products" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="catalog_title">Smartfonlar Katalogi</h2>
+            <p class="section-subtitle" data-i18n="catalog_subtitle">
+              Barcha 8 ta rasmiy Xiaomi va Redmi modellarini tanlang va tezkor buyurtma bering
+            </p>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="catalog-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Product categories">
+            <button type="button" class="filter-btn active" data-category="all" data-i18n="filter_all">Barchasi (8)</button>
+            <button type="button" class="filter-btn" data-category="xiaomi" data-i18n="filter_xiaomi">Xiaomi (6)</button>
+            <button type="button" class="filter-btn" data-category="redmi" data-i18n="filter_redmi">Redmi (2)</button>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="productSearchInput"
+              class="search-input"
+              placeholder="Smartfon qidirish..."
+              data-i18n-placeholder="search_placeholder"
+              aria-label="Search smartphones"
+            />
+          </div>
+        </div>
+
+        <!-- Responsive Product Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-text">
+            <span class="slide-badge" data-i18n="about_badge">Xiaomi Store Uzbekistan</span>
+            <h2 class="section-title" data-i18n="about_title">Nima uchun aynan Xiaomi Store?</h2>
+            <p class="about-desc" data-i18n="about_desc">
+              Biz mijozlarga original Xiaomi va Redmi smartfonlarini qulay narxlarda, rasmiy kafolat va O‘zbekiston bo‘ylab tezkor yetkazib berish xizmati bilan taqdim etamiz.
+            </p>
+            <div class="features-row">
+              <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <h3 data-i18n="feat_1_title">100% Original</h3>
+                <p data-i18n="feat_1_desc">Barcha smartfonlar tekshirilgan va original qadoqda.</p>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🚚</div>
+                <h3 data-i18n="feat_2_title">Tezkor Yetkazib Berish</h3>
+                <p data-i18n="feat_2_desc">Toshkent va barcha viloyatlarga ishonchli yetkazish.</p>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <h3 data-i18n="feat_3_title">24/7 Qo‘llab-quvvatlash</h3>
+                <p data-i18n="feat_3_desc">Buyurtmangiz darhol administratorga yuboriladi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h2 class="section-title" data-i18n="contact_title">Biz bilan bog‘lanish</h2>
+            <p class="section-subtitle" data-i18n="contact_subtitle">
+              Savollaringiz bormi? Istalgan vaqtda murojaat qiling yoki sayt orqali buyurtma qoldiring.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <strong data-i18n="contact_address_label">Manzil:</strong>
+                <span data-i18n="contact_address_val">Toshkent shahri, Amir Temur shoh ko‘chasi</span>
+              </li>
+              <li>
+                <strong data-i18n="contact_phone_label">Telefon:</strong>
+                <span>+998 (90) 123-45-67</span>
+              </li>
+              <li>
+              <strong data-i18n="contact_tg_label">Onlayn Buyurtma Xizmati:</strong>
+              <span data-i18n="contact_tg_val">24/7 Avtomatik Telegram Qabul</span>
+            </li>
+              <li>
+                <strong data-i18n="contact_hours_label">Ish vaqti:</strong>
+                <span data-i18n="contact_hours_val">Har kuni 09:00 – 21:00</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="mi-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+              <rect width="36" height="36" rx="8" fill="#FF6900" />
+              <path d="M9 24V13.5C9 12.67 9.67 12 10.5 12H17.5C19.43 12 21 13.57 21 15.5V24H18V15.8C18 15.08 17.42 14.5 16.7 14.5H12V24H9ZM13.5 17H16.5V24H13.5V17ZM23.5 12H26.5V24H23.5V12Z" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="brand-text">Xiaomi Store</span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer_tagline">
+          Innovatsiyalar hamma uchun — Xiaomi va Redmi rasmiy smartfonlar do‘koni.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#products" data-i18n="nav_products">Mahsulotlar</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+      </div>
+
+      <div class="footer-copy">
+        <p>&copy; 2026 Xiaomi Store. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="detailsModal" aria-label="Close">&times;</button>
+      <div class="details-modal-body" id="detailsModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Product Order Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="orderModal" aria-label="Close">&times;</button>
+      <h3 class="modal-title" id="orderModalTitle" data-i18n="order_modal_title">Smartfon Buyurtma Qilish</h3>
+      <p class="modal-subtitle" data-i18n="order_modal_subtitle">
+        Ma’lumotlarni to‘ldiring, buyurtmangiz darhol administratorga yuboriladi.
+      </p>
+
+      <!-- Order Form -->
+      <form id="orderForm" novalidate>
+        <div class="form-group">
+          <label for="orderFullName" data-i18n="form_fullname">To‘liq ismingiz *</label>
+          <input type="text" id="orderFullName" name="fullName" required />
+          <small class="error-text" id="errOrderFullName"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="orderPhone" data-i18n="form_phone">Telefon raqamingiz *</label>
+          <input type="tel" id="orderPhone" name="phone" placeholder="+998 90 123 45 67" required />
+          <small class="error-text" id="errOrderPhone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="orderProduct" data-i18n="form_product">Tanlangan smartfon *</label>
+          <select id="orderProduct" name="product" required></select>
+          <small class="error-text" id="errOrderProduct"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="orderQuantity" data-i18n="form_quantity">Soni *</label>
+            <input type="number" id="orderQuantity" name="quantity" min="1" max="50" value="1" required />
+            <small class="error-text" id="errOrderQuantity"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="orderColor" data-i18n="form_color">Smartfon rangi *</label>
+            <select id="orderColor" name="color" required>
+              <option value="Black" data-i18n="color_black">Qora (Black)</option>
+              <option value="White" data-i18n="color_white">Oq (White)</option>
+              <option value="Blue" data-i18n="color_blue">Ko‘k (Blue)</option>
+              <option value="Silver" data-i18n="color_silver">Kumushrang (Silver)</option>
+            </select>
+            <small class="error-text" id="errOrderColor"></small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="orderAddress" data-i18n="form_address">Yetkazib berish manzili *</label>
+          <input type="text" id="orderAddress" name="address" required />
+          <small class="error-text" id="errOrderAddress"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="orderMessage" data-i18n="form_message">Qo‘shimcha izoh</label>
+          <textarea id="orderMessage" name="message" rows="3"></textarea>
+        </div>
+
+        <!-- Order Confirmation Summary Step -->
+        <div id="orderSummaryBox" class="order-summary-box" hidden>
+          <h4 data-i18n="summary_title">Buyurtma ma’lumotlarini tasdiqlang</h4>
+          <div id="orderSummaryDetails" class="summary-details"></div>
+          <div class="summary-actions">
+            <button type="button" id="editOrderBtn" class="btn btn-secondary" data-i18n="btn_edit">Tahrirlash</button>
+            <button type="button" id="confirmSendOrderBtn" class="btn btn-primary" data-i18n="btn_confirm_send">
+              Tasdiqlash va Yuborish
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions" id="orderInitialActions">
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_review_order">
+            Buyurtmani ko‘rib chiqish
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="registerModal" aria-label="Close">&times;</button>
+      <h3 class="modal-title" id="registerModalTitle" data-i18n="reg_modal_title">Ro‘yxatdan o‘tish</h3>
+      <p class="modal-subtitle" data-i18n="reg_modal_subtitle">
+        Xiaomi Store hisobingizni yarating va tezkor buyurtmalardan foydalaning.
+      </p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regFullName" data-i18n="form_fullname">To‘liq ismingiz *</label>
+          <input type="text" id="regFullName" name="regFullName" required />
+          <small class="error-text" id="errRegFullName"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regPhone" data-i18n="form_phone">Telefon raqamingiz *</label>
+          <input type="tel" id="regPhone" name="regPhone" placeholder="+998 90 123 45 67" required />
+          <small class="error-text" id="errRegPhone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail" data-i18n="form_email">Elektron pochta *</label>
+          <input type="email" id="regEmail" name="regEmail" placeholder="name@example.com" required />
+          <small class="error-text" id="errRegEmail"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword" data-i18n="form_password">Parol *</label>
+          <input type="password" id="regPassword" name="regPassword" minlength="6" required />
+          <small class="error-text" id="errRegPassword"></small>
+        </div>
+
+        <p class="privacy-note" data-i18n="reg_privacy_note">
+          🔒 Shaxsiy ma’lumotlaringiz ommaviy ko‘rsatilmaydi va maxfiy saqlanadi.
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_register_submit">
+          Ro‘yxatdan o‘tish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
